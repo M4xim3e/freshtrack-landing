@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshTrack – Fini les produits périmés dans votre cuisine</title>
+  <meta name="description" content="FreshTrack aide les restaurants indépendants à suivre leurs dates de péremption en temps réel et à recevoir des alertes automatiques avant qu'il soit trop tard.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-light: #f5f5f7;
+      --bg-dark: #000000;
+      --text-dark: #1d1d1f;
+      --text-light: #f5f5f7;
+      --text-secondary: #6e6e73;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --card-bg: #ffffff;
+      --border: #d2d2d7;
+      --radius: 20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── Animations ─────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+
+    /* ── Nav ────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 48px; height: 54px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(245,245,247,0.88);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      transition: background 0.3s;
+    }
+    .nav-logo {
+      font-size: 18px; font-weight: 700;
+      color: var(--text-dark); text-decoration: none;
+      display: flex; align-items: center; gap: 9px;
+    }
+    .logo-icon {
+      width: 30px; height: 30px;
+      background: var(--accent); border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; line-height: 1;
+    }
+
+    /* ── Buttons ────────────────────────── */
+    .btn {
+      display: inline-block; text-decoration: none;
+      font-size: 15px; font-weight: 600;
+      padding: 11px 26px; border-radius: 980px;
+      border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .btn-green {
+      background: var(--accent); color: #fff;
+    }
+    .btn-green:hover { background: var(--accent-dark); transform: scale(1.02); }
+    .btn-outline {
+      background: transparent; color: var(--text-dark);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: #888; transform: scale(1.02); }
+
+    /* ── Layout helpers ─────────────────── */
+    section { padding: 120px 48px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .eyebrow {
+      font-size: 13px; font-weight: 700;
+      color: var(--accent); text-transform: uppercase;
+      letter-spacing: 0.09em; margin-bottom: 18px;
+    }
+    .section-title {
+      font-size: clamp(36px, 5vw, 62px);
+      font-weight: 700; letter-spacing: -0.03em;
+      line-height: 1.07; margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 18px; color: var(--text-secondary);
+      line-height: 1.65; max-width: 560px; margin-bottom: 64px;
+    }
+
+    /* ── Hero ───────────────────────────── */
+    .hero {
+      padding-top: 188px; padding-bottom: 128px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(42px, 6.5vw, 82px);
+      font-weight: 800; letter-spacing: -0.04em;
+      line-height: 1.03; max-width: 920px;
+      margin: 0 auto 26px;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub {
+      font-size: clamp(18px, 2.5vw, 22px);
+      color: var(--text-secondary); max-width: 560px;
+      margin: 0 auto 52px; line-height: 1.6;
+    }
+    .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .scroll-hint {
+      margin-top: 88px;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 8px; color: var(--text-secondary); font-size: 13px;
+    }
+    .scroll-hint svg { animation: bob 2.2s ease-in-out infinite; }
+    @keyframes bob {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(7px); }
+    }
+
+    /* ── Stats (dark) ───────────────────── */
+    .dark { background: var(--bg-dark); color: var(--text-light); }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 2px; border-radius: var(--radius); overflow: hidden;
+      background: #1c1c1e;
+    }
+    .stat {
+      background: #0a0a0a;
+      padding: 72px 48px; text-align: center;
+    }
+    .stat-val {
+      font-size: clamp(56px, 6.5vw, 86px);
+      font-weight: 800; letter-spacing: -0.05em;
+      color: var(--accent); line-height: 1;
+      display: flex; align-items: flex-end; justify-content: center; gap: 4px;
+    }
+    .stat-val .suffix {
+      font-size: clamp(30px, 3.5vw, 48px);
+      padding-bottom: 8px;
+    }
+    .stat-label {
+      margin-top: 18px; font-size: 17px;
+      color: rgba(255,255,255,0.55); line-height: 1.45;
+    }
+
+    /* ── Cards (problem) ────────────────── */
+    .cards-3 {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--card-bg); border-radius: var(--radius);
+      padding: 40px 36px; border: 1px solid var(--border);
+      transition: transform 0.32s cubic-bezier(0.16,1,0.3,1),
+                  box-shadow 0.32s cubic-bezier(0.16,1,0.3,1);
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 24px 64px rgba(0,0,0,0.09); }
+    .card-icon {
+      width: 54px; height: 54px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; margin-bottom: 24px;
+    }
+    .icon-red { background: #fff1f2; }
+    .icon-orange { background: #fff7ed; }
+    .icon-yellow { background: #fefce8; }
+    .card h3 {
+      font-size: 20px; font-weight: 650;
+      letter-spacing: -0.02em; margin-bottom: 12px;
+    }
+    .card p { font-size: 15px; color: var(--text-secondary); line-height: 1.68; }
+
+    /* ── Steps ──────────────────────────── */
+    .steps-bg { background: #f0fdf4; }
+    .steps-3 {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 40px; position: relative;
+    }
+    .steps-3::before {
+      content: '';
+      position: absolute; top: 28px;
+      left: calc(16.66% + 28px); right: calc(16.66% + 28px);
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+      opacity: 0.25;
+    }
+    .step { text-align: center; }
+    .step-num {
+      width: 56px; height: 56px;
+      background: var(--accent); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 800; color: #fff;
+      margin: 0 auto 26px;
+    }
+    .step h3 { font-size: 20px; font-weight: 650; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .step p { font-size: 15px; color: var(--text-secondary); line-height: 1.68; }
+
+    /* ── Benefits (dark) ────────────────── */
+    .benefits-3 {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+    .benefit {
+      background: #111; border: 1px solid #252525;
+      border-radius: var(--radius); padding: 40px 36px;
+      transition: transform 0.32s cubic-bezier(0.16,1,0.3,1),
+                  border-color 0.32s;
+    }
+    .benefit:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .benefit-icon {
+      width: 54px; height: 54px; border-radius: 14px;
+      background: rgba(34,197,94,0.14);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; margin-bottom: 24px;
+    }
+    .benefit h3 { font-size: 20px; font-weight: 650; color: #fff; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .benefit p { font-size: 15px; color: rgba(255,255,255,0.48); line-height: 1.68; }
+
+    /* ── Pricing ────────────────────────── */
+    .pricing-wrap {
+      display: grid; grid-template-columns: repeat(2,1fr);
+      gap: 24px; max-width: 840px; margin: 0 auto;
+    }
+    .price-card {
+      background: var(--card-bg); border-radius: var(--radius);
+      padding: 52px 44px; border: 1.5px solid var(--border);
+      position: relative;
+      transition: transform 0.32s cubic-bezier(0.16,1,0.3,1),
+                  box-shadow 0.32s;
+    }
+    .price-card:hover { transform: translateY(-5px); box-shadow: 0 24px 64px rgba(0,0,0,0.09); }
+    .price-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .price-badge {
+      position: absolute; top: -15px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent); color: #fff;
+      font-size: 11px; font-weight: 800;
+      padding: 5px 18px; border-radius: 980px;
+      text-transform: uppercase; letter-spacing: 0.07em;
+    }
+    .plan-name {
+      font-size: 12px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--text-secondary); margin-bottom: 10px;
+    }
+    .plan-title {
+      font-size: 30px; font-weight: 700;
+      letter-spacing: -0.03em; margin-bottom: 6px;
+    }
+    .plan-setup { font-size: 13px; color: var(--text-secondary); margin-bottom: 36px; }
+    .plan-features { list-style: none; margin-bottom: 40px; }
+    .plan-features li {
+      font-size: 15px; padding: 11px 0;
+      border-bottom: 1px solid var(--bg-light);
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .plan-features li::before {
+      content: '✓'; color: var(--accent);
+      font-weight: 800; font-size: 13px;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .plan-btn { display: block; text-align: center; width: 100%; }
+
+    /* ── FAQ ────────────────────────────── */
+    .faq-list { max-width: 720px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q {
+      width: 100%; background: none; border: none;
+      text-align: left; padding: 30px 0;
+      font-size: 18px; font-weight: 600;
+      color: var(--text-dark); cursor: pointer;
+      display: flex; justify-content: space-between;
+      align-items: center; gap: 16px;
+      letter-spacing: -0.015em;
+      transition: color 0.2s;
+    }
+    .faq-q:hover { color: var(--accent); }
+    .faq-icon {
+      width: 30px; height: 30px; flex-shrink: 0;
+      background: var(--bg-light); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; transition: transform 0.3s, background 0.3s, color 0.3s;
+      color: var(--text-dark);
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background: var(--accent); color: #fff;
+    }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.45s cubic-bezier(0.16,1,0.3,1); }
+    .faq-a-inner {
+      padding-bottom: 28px; font-size: 16px;
+      color: var(--text-secondary); line-height: 1.72;
+    }
+
+    /* ── Contact / Calendly ─────────────── */
+    .contact-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+    .calendly-wrap {
+      border-radius: var(--radius); overflow: hidden;
+      border: 1px solid #252525; margin-top: 16px;
+    }
+
+    /* ── Footer ─────────────────────────── */
+    footer {
+      background: #111; border-top: 1px solid #252525;
+      padding: 52px 48px;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 24px;
+    }
+    .footer-logo {
+      font-size: 16px; font-weight: 700;
+      color: #fff; text-decoration: none;
+      display: flex; align-items: center; gap: 9px;
+    }
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,0.35); }
+    .footer-links { display: flex; gap: 28px; }
+    .footer-links a {
+      font-size: 13px; color: rgba(255,255,255,0.4);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #fff; }
+
+    /* ── Responsive ─────────────────────── */
+    @media (max-width: 960px) {
+      section { padding: 80px 24px; }
+      nav { padding: 0 24px; }
+      .stats-grid,
+      .cards-3,
+      .steps-3,
+      .benefits-3,
+      .pricing-wrap { grid-template-columns: 1fr; }
+      .steps-3::before { display: none; }
+      footer { padding: 44px 24px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════ -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <span class="logo-icon">🌿</span>
+    FreshTrack
+  </a>
+  <a href="#contact" class="btn btn-green">Demander une démo</a>
+</nav>
+
+<!-- ══ HERO ═════════════════════════════ -->
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow fade-up">Pour les restaurants indépendants français</p>
+    <h1 class="fade-up delay-1">
+      Fini les produits périmés<br><em>dans votre cuisine.</em>
+    </h1>
+    <p class="hero-sub fade-up delay-2">
+      Scannez vos livraisons, suivez vos dates de péremption en temps réel,
+      et recevez une alerte avant qu'il soit trop tard.
+    </p>
+    <div class="hero-cta fade-up delay-3">
+      <a href="#contact" class="btn btn-green">Demander une démo gratuite</a>
+      <a href="#comment" class="btn btn-outline">Comment ça marche</a>
+    </div>
+    <div class="scroll-hint fade-up">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <path d="M11 4v14M4 11l7 7 7-7" stroke="#6e6e73" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS ════════════════════════════ -->
+<section class="dark" style="padding:100px 48px">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat fade-up">
+        <div class="stat-val">
+          <span class="count" data-target="30">0</span>
+          <span class="suffix">%</span>
+        </div>
+        <p class="stat-label">de gaspillage évité<br>en moyenne</p>
+      </div>
+      <div class="stat fade-up delay-1">
+        <div class="stat-val">
+          <span class="count" data-target="2">0</span>
+          <span class="suffix">&nbsp;min</span>
+        </div>
+        <p class="stat-label">pour scanner<br>une livraison complète</p>
+      </div>
+      <div class="stat fade-up delay-2">
+        <div class="stat-val">
+          <span class="count" data-target="100">0</span>
+          <span class="suffix">%</span>
+        </div>
+        <p class="stat-label">des alertes reçues<br>avant péremption</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROBLÈME ══════════════════════════ -->
+<section id="probleme">
+  <div class="container">
+    <p class="eyebrow fade-up">Le problème</p>
+    <h2 class="section-title fade-up">Votre stock vous coûte<br>sans que vous le sachiez.</h2>
+    <p class="section-sub fade-up">
+      Chaque semaine, des produits partent à la poubelle. Pas par manque de soin,
+      mais par manque de visibilité.
+    </p>
+    <div class="cards-3">
+      <div class="card fade-up">
+        <div class="card-icon icon-red">💸</div>
+        <h3>Pertes financières directes</h3>
+        <p>Un restaurant moyen jette entre 5 et 15 % de sa marchandise chaque semaine.
+           Des centaines d'euros qui disparaissent sans crier gare.</p>
+      </div>
+      <div class="card fade-up delay-1">
+        <div class="card-icon icon-orange">⚠️</div>
+        <h3>Contrôles sanitaires risqués</h3>
+        <p>Un produit périmé non détecté, c'est une mise en danger de vos clients
+           et une fermeture administrative qui peut coûter bien plus que la marchandise.</p>
+      </div>
+      <div class="card fade-up delay-2">
+        <div class="card-icon icon-yellow">⏳</div>
+        <h3>Temps perdu chaque jour</h3>
+        <p>Vérifier manuellement les dates dans le frigo, le sec, la chambre froide,
+           c'est une heure par jour que vous n'avez vraiment pas à perdre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COMMENT ÇA MARCHE ═════════════════ -->
+<section id="comment" class="steps-bg">
+  <div class="container">
+    <p class="eyebrow fade-up">Simple comme bonjour</p>
+    <h2 class="section-title fade-up">Trois étapes.<br>Cinq minutes pour démarrer.</h2>
+    <p class="section-sub fade-up">
+      Pas de formation, pas de matériel spécial. Votre téléphone suffit.
+    </p>
+    <div class="steps-3">
+      <div class="step fade-up">
+        <div class="step-num">1</div>
+        <h3>Scannez à la réception</h3>
+        <p>À chaque livraison, ouvrez FreshTrack sur votre téléphone et scannez
+           les codes-barres de vos produits. Rapide, intuitif, sans formation requise.</p>
+      </div>
+      <div class="step fade-up delay-1">
+        <div class="step-num">2</div>
+        <h3>Suivez en temps réel</h3>
+        <p>Votre tableau de bord affiche tous vos produits classés par urgence.
+           D'un coup d'oeil, vous voyez ce qui arrive à échéance cette semaine.</p>
+      </div>
+      <div class="step fade-up delay-2">
+        <div class="step-num">3</div>
+        <h3>Recevez les alertes</h3>
+        <p>FreshTrack vous envoie une alerte par email 3 jours avant péremption.
+           Vous avez le temps d'agir, pas juste de constater les dégâts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BÉNÉFICES ═════════════════════════ -->
+<section class="dark">
+  <div class="container">
+    <p class="eyebrow fade-up" style="color:var(--accent)">Ce que vous gagnez</p>
+    <h2 class="section-title fade-up" style="color:#fff">
+      Une cuisine sereine.<br>Un business rentable.
+    </h2>
+    <p class="section-sub fade-up" style="color:rgba(255,255,255,0.48)">
+      FreshTrack transforme une contrainte quotidienne en avantage concurrentiel.
+    </p>
+    <div class="benefits-3">
+      <div class="benefit fade-up">
+        <div class="benefit-icon">💰</div>
+        <h3>Moins de gaspillage</h3>
+        <p>Réduisez vos pertes de 30 % dès le premier mois. Chaque produit sauvé,
+           c'est de la marge récupérée directement dans votre caisse.</p>
+      </div>
+      <div class="benefit fade-up delay-1">
+        <div class="benefit-icon">✅</div>
+        <h3>Conformité sanitaire</h3>
+        <p>Dormez sur vos deux oreilles. Votre stock est toujours à jour,
+           vos contrôles HACCP passent sans stress.</p>
+      </div>
+      <div class="benefit fade-up delay-2">
+        <div class="benefit-icon">🧘</div>
+        <h3>Sérénité au quotidien</h3>
+        <p>Fini les vérifications manuelles et les mauvaises surprises.
+           Vous gérez votre cuisine, FreshTrack gère les dates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FORFAITS ══════════════════════════ -->
+<section id="forfaits">
+  <div class="container" style="text-align:center">
+    <p class="eyebrow fade-up">Tarifs</p>
+    <h2 class="section-title fade-up">Simple et transparent.</h2>
+    <p class="section-sub fade-up" style="margin:0 auto 64px">
+      Sans engagement caché. Frais de mise en place uniques pour démarrer du bon pied.
+    </p>
+    <div class="pricing-wrap">
+      <div class="price-card fade-up">
+        <p class="plan-name">Essentiel</p>
+        <p class="plan-title">Pour démarrer</p>
+        <p class="plan-setup">Frais de mise en place unique inclus</p>
+        <ul class="plan-features">
+          <li>Scan illimité de produits</li>
+          <li>Tableau de bord en temps réel</li>
+          <li>Alertes email automatiques</li>
+          <li>1 utilisateur</li>
+          <li>Support par email (réponse 24h)</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline plan-btn">Demander une démo</a>
+      </div>
+      <div class="price-card featured fade-up delay-1">
+        <span class="price-badge">Populaire</span>
+        <p class="plan-name">Pro</p>
+        <p class="plan-title">Pour les équipes</p>
+        <p class="plan-setup">Frais de mise en place unique inclus</p>
+        <ul class="plan-features">
+          <li>Tout le plan Essentiel</li>
+          <li>Utilisateurs illimités</li>
+          <li>Alertes SMS en plus des emails</li>
+          <li>Rapports exportables (CSV, PDF)</li>
+          <li>Support prioritaire 7j/7 (réponse 2h)</li>
+        </ul>
+        <a href="#contact" class="btn btn-green plan-btn">Demander une démo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ═══════════════════════════════ -->
+<section style="background:var(--bg-light)">
+  <div class="container">
+    <p class="eyebrow fade-up" style="text-align:center">Questions fréquentes</p>
+    <h2 class="section-title fade-up" style="text-align:center; margin-bottom:64px">
+      On répond à tout.
+    </h2>
+    <div class="faq-list">
+      <div class="faq-item fade-up">
+        <button class="faq-q">
+          Mon téléphone est-il compatible ?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p class="faq-a-inner">FreshTrack fonctionne sur n'importe quel smartphone avec un navigateur récent,
+          iOS ou Android. Pas d'application à télécharger, tout se passe dans votre navigateur.
+          Si vous pouvez lire cet écran, votre téléphone est compatible.</p>
+        </div>
+      </div>
+      <div class="faq-item fade-up">
+        <button class="faq-q">
+          Combien de temps pour prendre en main l'outil ?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p class="faq-a-inner">La plupart de nos restaurateurs sont opérationnels en moins de 20 minutes.
+          On fait la mise en place avec vous lors de la démo, et on reste disponible
+          tant que vous n'êtes pas complètement à l'aise.</p>
+        </div>
+      </div>
+      <div class="faq-item fade-up">
+        <button class="faq-q">
+          Le support est-il inclus dans l'abonnement ?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p class="faq-a-inner">Oui, pour tous les plans. Le plan Essentiel inclut un support email
+          avec réponse sous 24h. Le plan Pro bénéficie d'un support prioritaire 7j/7,
+          avec une réponse garantie sous 2h.</p>
+        </div>
+      </div>
+      <div class="faq-item fade-up">
+        <button class="faq-q">
+          Y a-t-il un engagement de durée ?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p class="faq-a-inner">Non. FreshTrack fonctionne sans engagement mensuel.
+          Vous pouvez arrêter quand vous voulez. Les seuls frais non remboursables
+          sont les frais de mise en place, qui couvrent la configuration initiale de votre compte.</p>
+        </div>
+      </div>
+      <div class="faq-item fade-up">
+        <button class="faq-q">
+          Mes données sont-elles sécurisées ?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p class="faq-a-inner">Vos données sont hébergées en Europe, chiffrées en transit
+          et au repos. Elles vous appartiennent et ne sont jamais revendues ni partagées.
+          Vous pouvez les exporter ou les supprimer à tout moment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT / CALENDLY ════════════════ -->
+<section id="contact" class="dark">
+  <div class="contact-inner">
+    <p class="eyebrow fade-up" style="color:var(--accent)">Réservez maintenant</p>
+    <h2 class="section-title fade-up" style="color:#fff; margin-bottom:16px">
+      Votre démo gratuite<br>en 30 minutes.
+    </h2>
+    <p class="section-sub fade-up" style="color:rgba(255,255,255,0.48); margin:0 auto 56px">
+      On vous montre tout, on répond à vos questions. Vous décidez ensuite, sans pression.
+    </p>
+    <div class="calendly-wrap fade-up">
+      <div class="calendly-inline-widget"
+           data-url="https://calendly.com/maximeeck14/30min?hide_landing_page_details=1&hide_gdpr_banner=1&background_color=0a0a0a&text_color=f5f5f7&primary_color=22c55e"
+           style="min-width:320px; height:700px;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="footer-logo">
+      <span class="logo-icon">🌿</span>
+      FreshTrack
+    </a>
+    <p class="footer-copy">© 2026 FreshTrack by Anovia. Tous droits réservés.</p>
+    <div class="footer-links">
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="politique-confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ SCRIPTS ═══════════════════════════ -->
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script>
+  // Fade-up
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+  // Counters
+  const counterIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = +el.dataset.target;
+      const dur = 1800, start = performance.now();
+      const tick = now => {
+        const p = Math.min((now - start) / dur, 1);
+        el.textContent = Math.round((1 - Math.pow(1 - p, 4)) * target);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      counterIO.unobserve(el);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.count').forEach(el => counterIO.observe(el));
+
+  // FAQ
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const ans  = item.querySelector('.faq-a');
+      const open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = '0';
+      });
+      if (!open) { item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+    });
+  });
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').style.background =
+      window.scrollY > 12
+        ? 'rgba(245,245,247,0.97)'
+        : 'rgba(245,245,247,0.88)';
+  });
+</script>
+</body>
+</html>
