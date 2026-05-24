@@ -3,11 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FreshTrack – Fini les produits périmés dans votre cuisine</title>
-  <meta name="description" content="FreshTrack aide les restaurants indépendants à suivre leurs dates de péremption en temps réel et à recevoir des alertes automatiques avant qu'il soit trop tard.">
+  <title>FreshTrack | HACCP sans papier pour restaurants indépendants</title>
+  <meta name="description" content="Scannez vos livraisons en 2 minutes, suivez vos DLC en temps réel, recevez des alertes avant péremption. HACCP sans papier, zéro gaspillage. 7 jours d'essai gratuit.">
+  <!-- Open Graph -->
+  <meta property="og:title" content="FreshTrack | HACCP sans papier pour restaurants indépendants"/>
+  <meta property="og:description" content="Fini les produits périmés et les fiches manuelles. Scannez en 2 min, recevez les alertes, gardez votre HACCP à jour automatiquement."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://freshtrack.anovia.fr"/>
+  <meta property="og:locale" content="fr_FR"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="FreshTrack | HACCP sans papier · DLC en temps réel"/>
+  <meta name="twitter:description" content="Pour restaurants indépendants. 7 jours d'essai gratuit."/>
+  <!-- JSON-LD -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FreshTrack","description":"Application PWA pour restaurants indépendants : suivi des DLC en temps réel, alertes avant péremption, traçabilité HACCP automatique. 7 jours d'essai gratuit.","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"7 jours d'essai gratuit"},"provider":{"@type":"Organization","name":"FreshTrack by Anovia","url":"https://freshtrack.anovia.fr"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZSCG2Z9J8B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZSCG2Z9J8B');
+  </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -312,6 +331,52 @@
       color: var(--text-secondary); line-height: 1.72;
     }
 
+    /* ── Demo phone ─────────────────────────── */
+    .demo-phone-wrap { display:flex; flex-direction:column; align-items:center; margin-top:56px; }
+    .demo-phone { width:220px; background:#1c1c1e; border-radius:2.4rem; padding:8px; box-shadow:0 24px 64px rgba(0,0,0,0.35),0 0 0 1px rgba(255,255,255,0.08); }
+    .demo-phone-inner { background:#fff; border-radius:2rem; overflow:hidden; height:380px; position:relative; }
+    .demo-screen { position:absolute; inset:0; display:flex; flex-direction:column; opacity:0; transition:opacity .5s ease; pointer-events:none; }
+    .demo-screen.active { opacity:1; }
+    .screen-scanner { background:#000; align-items:center; justify-content:center; }
+    .scan-frame { width:130px; height:130px; position:relative; margin-bottom:10px; }
+    .scan-corner { position:absolute; width:22px; height:22px; border-color:#22c55e; border-style:solid; }
+    .scan-corner.tl{top:0;left:0;border-width:3px 0 0 3px;} .scan-corner.tr{top:0;right:0;border-width:3px 3px 0 0;}
+    .scan-corner.bl{bottom:0;left:0;border-width:0 0 3px 3px;} .scan-corner.br{bottom:0;right:0;border-width:0 3px 3px 0;}
+    .scan-line { position:absolute; left:6px; right:6px; height:2px; background:rgba(34,197,94,.8); top:50%; animation:scanMove 1.8s ease-in-out infinite; }
+    @keyframes scanMove{0%,100%{top:12%}50%{top:82%}}
+    .scan-barcode { display:flex; gap:2px; align-items:flex-end; }
+    .scan-barcode span { background:rgba(255,255,255,.55); border-radius:1px; }
+    .scan-hint { font-size:10px; color:rgba(255,255,255,.5); margin-top:14px; }
+    .screen-add { background:#f5f5f7; padding:16px 14px; }
+    .sphone-nav { font-size:8px; font-weight:700; color:#1d1d1f; margin-bottom:14px; }
+    .sphone-check { width:38px; height:38px; background:#22c55e; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; margin:0 auto 10px; }
+    .sphone-product-name { font-size:11px; font-weight:700; color:#1d1d1f; text-align:center; margin-bottom:8px; }
+    .sphone-date-row { background:#fff; border-radius:10px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; border:1px solid #e5e7eb; margin-bottom:6px; }
+    .sphone-date-label { font-size:7px; color:#6e6e73; }
+    .sphone-date-val { font-size:9px; font-weight:700; color:#1d1d1f; }
+    .sphone-qty { background:#fff; border-radius:10px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; border:1px solid #e5e7eb; }
+    .screen-dash { background:#f5f5f7; padding:14px 12px; }
+    .dash-title { font-size:10px; font-weight:700; color:#1d1d1f; margin-bottom:10px; }
+    .dash-row { background:#fff; border-radius:10px; padding:9px 11px; margin-bottom:6px; display:flex; align-items:center; gap:8px; border:1px solid #e5e7eb; }
+    .dash-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+    .dot-red{background:#ef4444;} .dot-orange{background:#f97316;} .dot-green{background:#22c55e;}
+    .dash-info { flex:1; }
+    .dash-name { font-size:8px; font-weight:700; color:#1d1d1f; }
+    .dash-date { font-size:7px; color:#6e6e73; }
+    .dash-badge { font-size:6px; font-weight:700; padding:2px 7px; border-radius:980px; white-space:nowrap; }
+    .badge-urgent{background:#fee2e2;color:#dc2626;} .badge-soon{background:#ffedd5;color:#ea580c;} .badge-ok{background:#dcfce7;color:#16a34a;}
+    .screen-alert { background:#1d1d1f; padding:20px 12px; align-items:center; justify-content:flex-start; padding-top:50px; }
+    .alert-notif { background:#fff; border-radius:14px; padding:14px 16px; width:185px; box-shadow:0 8px 24px rgba(0,0,0,.3); }
+    .alert-header { display:flex; align-items:center; gap:6px; margin-bottom:8px; }
+    .alert-icon { width:22px; height:22px; background:#22c55e; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:11px; }
+    .alert-app { font-size:8px; font-weight:700; color:#1d1d1f; }
+    .alert-time { font-size:7px; color:#6e6e73; margin-left:auto; }
+    .alert-msg { font-size:8.5px; color:#1d1d1f; line-height:1.55; }
+    .demo-caption { text-align:center; margin-top:16px; font-size:.88rem; color:var(--text-secondary); font-weight:500; min-height:22px; }
+    .demo-dots-nav { display:flex; justify-content:center; gap:6px; margin-top:10px; }
+    .demo-dots-nav span { width:7px; height:7px; border-radius:50%; background:#d1d5db; transition:background .3s; cursor:pointer; }
+    .demo-dots-nav span.active { background:var(--accent); }
+
     /* ── Contact / Calendly ─────────────── */
     .contact-inner { max-width: 900px; margin: 0 auto; text-align: center; }
     .calendly-wrap {
@@ -342,6 +407,10 @@
     }
     .footer-links a:hover { color: #fff; }
 
+    /* ── Sticky mobile CTA ─────────────── */
+    .sticky-cta-mobile { display:none; position:fixed; bottom:0; left:0; right:0; z-index:299; background:#fff; border-top:1px solid rgba(0,0,0,0.09); padding:12px 16px; box-shadow:0 -4px 20px rgba(0,0,0,0.08); }
+    @media(max-width:768px){ .sticky-cta-mobile { display:block; } body { padding-bottom:60px; } }
+
     /* ── Responsive ─────────────────────── */
     @media (max-width: 960px) {
       section { padding: 80px 24px; }
@@ -365,23 +434,23 @@
     <span class="logo-icon">🌿</span>
     FreshTrack
   </a>
-  <a href="#contact" class="btn btn-green">Demander une démo</a>
+  <a href="#contact" class="btn btn-green" onclick="gtag('event','cta_click',{button_label:'nav_demo',section:'nav',position:'navbar'})">Demander une démo</a>
 </nav>
 
 <!-- ══ HERO ═════════════════════════════ -->
-<section class="hero">
+<section class="hero" id="hero">
   <div class="container">
-    <p class="eyebrow fade-up">Pour les restaurants indépendants français</p>
+    <p class="eyebrow fade-up">Contrôle sanitaire serein · DLC en temps réel · Zéro gaspillage</p>
     <h1 class="fade-up delay-1">
       Fini les produits périmés<br><em>dans votre cuisine.</em>
     </h1>
     <p class="hero-sub fade-up delay-2">
-      Scannez vos livraisons, suivez vos dates de péremption en temps réel,
-      et recevez une alerte avant qu'il soit trop tard.
+      Scannez vos livraisons en 2 minutes, suivez toutes vos DLC en temps réel et recevez une alerte avant d'avoir un problème. Votre HACCP à jour automatiquement. Serein en cas de contrôle.
     </p>
+    <p class="fade-up delay-2" style="font-size:14px;color:var(--accent);font-weight:700;margin:-32px auto 52px;max-width:560px;text-align:center">7 jours d'essai gratuit · Sans carte bancaire · Opérationnel en 5 minutes</p>
     <div class="hero-cta fade-up delay-3">
-      <a href="#contact" class="btn btn-green">Demander une démo gratuite</a>
-      <a href="#comment" class="btn btn-outline">Comment ça marche</a>
+      <a href="#contact" class="btn btn-green" onclick="gtag('event','cta_click',{button_label:'hero_demo',section:'hero',position:'hero_primary'})">Demander une démo gratuite</a>
+      <a href="#demo" class="btn btn-outline" onclick="gtag('event','cta_click',{button_label:'voir_demo',section:'hero',position:'hero_secondary'})">Voir comment ça marche →</a>
     </div>
     <div class="scroll-hint fade-up">
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
@@ -425,29 +494,25 @@
 <section id="probleme">
   <div class="container">
     <p class="eyebrow fade-up">Le problème</p>
-    <h2 class="section-title fade-up">Votre stock vous coûte<br>sans que vous le sachiez.</h2>
+    <h2 class="section-title fade-up">Chaque semaine, vous perdez<br>de l'argent et vous le savez.</h2>
     <p class="section-sub fade-up">
-      Chaque semaine, des produits partent à la poubelle. Pas par manque de soin,
-      mais par manque de visibilité.
+      Des produits périmés, des fiches papier à retrouver en urgence, un contrôle sanitaire qui approche. Pas par manque de soin, mais par manque d'outil.
     </p>
     <div class="cards-3">
       <div class="card fade-up">
-        <div class="card-icon icon-red">💸</div>
-        <h3>Pertes financières directes</h3>
-        <p>Un restaurant moyen jette entre 5 et 15 % de sa marchandise chaque semaine.
-           Des centaines d'euros qui disparaissent sans crier gare.</p>
+        <div class="card-icon icon-red">⚠️</div>
+        <h3>Fermeture administrative possible</h3>
+        <p>Un produit périmé non détecté lors d'un contrôle, c'est une mise en demeure immédiate. Les restaurateurs contrôlés sans traçabilité à jour risquent la fermeture.</p>
       </div>
       <div class="card fade-up delay-1">
-        <div class="card-icon icon-orange">⚠️</div>
-        <h3>Contrôles sanitaires risqués</h3>
-        <p>Un produit périmé non détecté, c'est une mise en danger de vos clients
-           et une fermeture administrative qui peut coûter bien plus que la marchandise.</p>
+        <div class="card-icon icon-orange">💸</div>
+        <h3>Pertes financières directes</h3>
+        <p>Un restaurant moyen jette entre 5 et 15 % de sa marchandise chaque semaine. Des centaines d'euros qui disparaissent sans que vous l'ayez vu venir.</p>
       </div>
       <div class="card fade-up delay-2">
         <div class="card-icon icon-yellow">⏳</div>
         <h3>Temps perdu chaque jour</h3>
-        <p>Vérifier manuellement les dates dans le frigo, le sec, la chambre froide,
-           c'est une heure par jour que vous n'avez vraiment pas à perdre.</p>
+        <p>Vérifier manuellement les dates dans le frigo, le sec, la chambre froide, c'est une heure par jour que vous n'avez vraiment pas à perdre.</p>
       </div>
     </div>
   </div>
@@ -457,28 +522,25 @@
 <section id="comment" class="steps-bg">
   <div class="container">
     <p class="eyebrow fade-up">Simple comme bonjour</p>
-    <h2 class="section-title fade-up">Trois étapes.<br>Cinq minutes pour démarrer.</h2>
+    <h2 class="section-title fade-up">Trois gestes.<br>Opérationnel en 5 minutes.</h2>
     <p class="section-sub fade-up">
-      Pas de formation, pas de matériel spécial. Votre téléphone suffit.
+      Pas de formation. Pas de matériel spécial. Votre téléphone suffit, dès aujourd'hui.
     </p>
     <div class="steps-3">
       <div class="step fade-up">
         <div class="step-num">1</div>
-        <h3>Scannez à la réception</h3>
-        <p>À chaque livraison, ouvrez FreshTrack sur votre téléphone et scannez
-           les codes-barres de vos produits. Rapide, intuitif, sans formation requise.</p>
+        <h3>Scannez en 2 minutes</h3>
+        <p>À chaque livraison, ouvrez FreshTrack et scannez les codes-barres. 2 minutes pour une livraison complète. Votre HACCP est mis à jour automatiquement.</p>
       </div>
       <div class="step fade-up delay-1">
         <div class="step-num">2</div>
-        <h3>Suivez en temps réel</h3>
-        <p>Votre tableau de bord affiche tous vos produits classés par urgence.
-           D'un coup d'oeil, vous voyez ce qui arrive à échéance cette semaine.</p>
+        <h3>Visualisez par urgence</h3>
+        <p>Votre tableau de bord classe tous vos produits par urgence, en temps réel. Rouge, orange, vert. Un coup d'oeil et vous savez exactement quoi utiliser aujourd'hui.</p>
       </div>
       <div class="step fade-up delay-2">
         <div class="step-num">3</div>
-        <h3>Recevez les alertes</h3>
-        <p>FreshTrack vous envoie une alerte par email 3 jours avant péremption.
-           Vous avez le temps d'agir, pas juste de constater les dégâts.</p>
+        <h3>Recevez l'alerte à temps</h3>
+        <p>FreshTrack vous prévient 3 jours avant péremption. Vous agissez avant la perte, pas après. Plus de mauvaises surprises en ouvrant le frigo.</p>
       </div>
     </div>
   </div>
@@ -498,60 +560,138 @@
       <div class="benefit fade-up">
         <div class="benefit-icon">💰</div>
         <h3>Moins de gaspillage</h3>
-        <p>Réduisez vos pertes de 30 % dès le premier mois. Chaque produit sauvé,
-           c'est de la marge récupérée directement dans votre caisse.</p>
+        <p>Réduisez vos pertes de 30% dès le premier mois. Chaque produit sauvé, c'est de la marge récupérée directement dans votre caisse. Sur une semaine, ça compte.</p>
       </div>
       <div class="benefit fade-up delay-1">
         <div class="benefit-icon">✅</div>
-        <h3>Conformité sanitaire</h3>
-        <p>Dormez sur vos deux oreilles. Votre stock est toujours à jour,
-           vos contrôles HACCP passent sans stress.</p>
+        <h3>Serein en cas de contrôle</h3>
+        <p>Fini les fiches de suivi manuelles. Votre traçabilité est complète, automatique, accessible en 2 secondes depuis votre téléphone. Le contrôleur arrive, vous êtes prêt.</p>
       </div>
       <div class="benefit fade-up delay-2">
         <div class="benefit-icon">🧘</div>
-        <h3>Sérénité au quotidien</h3>
-        <p>Fini les vérifications manuelles et les mauvaises surprises.
-           Vous gérez votre cuisine, FreshTrack gère les dates.</p>
+        <h3>Zéro mauvaise surprise</h3>
+        <p>Vous êtes alerté 3 jours avant. Vous avez le temps d'agir. Fini d'ouvrir le frigo et de découvrir qu'il faut tout jeter. Vos équipes aussi respirent.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══ FORFAITS ══════════════════════════ -->
-<section id="forfaits">
+<!-- ══ DÉMO ANIMÉE ════════════════════════ -->
+<section id="demo">
   <div class="container" style="text-align:center">
-    <p class="eyebrow fade-up">Tarifs</p>
-    <h2 class="section-title fade-up">Simple et transparent.</h2>
-    <p class="section-sub fade-up" style="margin:0 auto 64px">
-      Sans engagement caché. Frais de mise en place uniques pour démarrer du bon pied.
+    <p class="eyebrow fade-up">Démo en direct</p>
+    <h2 class="section-title fade-up">Trois gestes.<br>Zéro produit périmé.</h2>
+    <p class="section-sub fade-up" style="margin:0 auto 0">
+      Voici exactement ce qui se passe sur votre téléphone, de la livraison à l'alerte.
     </p>
-    <div class="pricing-wrap">
-      <div class="price-card fade-up">
-        <p class="plan-name">Essentiel</p>
-        <p class="plan-title">Pour démarrer</p>
-        <p class="plan-setup">Frais de mise en place unique inclus</p>
-        <ul class="plan-features">
-          <li>Scan illimité de produits</li>
-          <li>Tableau de bord en temps réel</li>
-          <li>Alertes email automatiques</li>
-          <li>1 utilisateur</li>
-          <li>Support par email (réponse 24h)</li>
-        </ul>
-        <a href="#contact" class="btn btn-outline plan-btn">Demander une démo</a>
+    <div class="demo-phone-wrap fade-up">
+      <div class="demo-phone">
+        <div class="demo-phone-inner">
+          <!-- Screen 1: Scanner -->
+          <div class="demo-screen screen-scanner active" id="dscreen-1">
+            <div class="scan-frame">
+              <div class="scan-corner tl"></div>
+              <div class="scan-corner tr"></div>
+              <div class="scan-corner bl"></div>
+              <div class="scan-corner br"></div>
+              <div class="scan-line"></div>
+            </div>
+            <div class="scan-barcode">
+              <span style="height:32px;width:3px"></span><span style="height:28px;width:2px"></span>
+              <span style="height:34px;width:3px"></span><span style="height:24px;width:2px"></span>
+              <span style="height:36px;width:3px"></span><span style="height:30px;width:2px"></span>
+              <span style="height:28px;width:3px"></span><span style="height:34px;width:2px"></span>
+              <span style="height:32px;width:3px"></span><span style="height:26px;width:2px"></span>
+            </div>
+            <p class="scan-hint">Pointez vers le code-barres</p>
+          </div>
+          <!-- Screen 2: Produit ajouté -->
+          <div class="demo-screen screen-add" id="dscreen-2">
+            <p class="sphone-nav">← Ajouter un produit</p>
+            <div class="sphone-check">✓</div>
+            <p class="sphone-product-name">Saumon fumé Label Rouge</p>
+            <div class="sphone-date-row">
+              <span class="sphone-date-label">Date de péremption</span>
+              <span class="sphone-date-val">23 mai 2026</span>
+            </div>
+            <div class="sphone-qty">
+              <span class="sphone-date-label">Quantité</span>
+              <span class="sphone-date-val">4 unités</span>
+            </div>
+            <div style="text-align:center;margin-top:14px">
+              <span style="display:inline-block;background:#dcfce7;color:#15803d;font-size:7px;font-weight:700;padding:4px 10px;border-radius:980px">✓ Ajouté au stock</span>
+            </div>
+          </div>
+          <!-- Screen 3: Dashboard -->
+          <div class="demo-screen screen-dash" id="dscreen-3">
+            <p class="dash-title">Mon stock · Vue d'ensemble</p>
+            <div class="dash-row">
+              <div class="dash-dot dot-red"></div>
+              <div class="dash-info">
+                <p class="dash-name">Ricotta fraîche</p>
+                <p class="dash-date">Périme aujourd'hui</p>
+              </div>
+              <span class="dash-badge badge-urgent">Urgent</span>
+            </div>
+            <div class="dash-row">
+              <div class="dash-dot dot-orange"></div>
+              <div class="dash-info">
+                <p class="dash-name">Crème fraîche épaisse</p>
+                <p class="dash-date">Dans 2 jours</p>
+              </div>
+              <span class="dash-badge badge-soon">Bientôt</span>
+            </div>
+            <div class="dash-row">
+              <div class="dash-dot dot-green"></div>
+              <div class="dash-info">
+                <p class="dash-name">Saumon fumé Label Rouge</p>
+                <p class="dash-date">Dans 5 jours</p>
+              </div>
+              <span class="dash-badge badge-ok">OK</span>
+            </div>
+          </div>
+          <!-- Screen 4: Alerte -->
+          <div class="demo-screen screen-alert" id="dscreen-4">
+            <div class="alert-notif">
+              <div class="alert-header">
+                <div class="alert-icon">🌿</div>
+                <span class="alert-app">FreshTrack</span>
+                <span class="alert-time">08h00</span>
+              </div>
+              <p class="alert-msg"><strong>⚠️ Ricotta fraîche</strong> périme aujourd'hui.<br/>Pensez à l'utiliser ou à la retirer.</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="price-card featured fade-up delay-1">
-        <span class="price-badge">Populaire</span>
-        <p class="plan-name">Pro</p>
-        <p class="plan-title">Pour les équipes</p>
-        <p class="plan-setup">Frais de mise en place unique inclus</p>
-        <ul class="plan-features">
-          <li>Tout le plan Essentiel</li>
-          <li>Utilisateurs illimités</li>
-          <li>Alertes SMS en plus des emails</li>
-          <li>Rapports exportables (CSV, PDF)</li>
-          <li>Support prioritaire 7j/7 (réponse 2h)</li>
-        </ul>
-        <a href="#contact" class="btn btn-green plan-btn">Demander une démo</a>
+      <p class="demo-caption" id="demo-caption">Scanner un code-barres à la livraison</p>
+      <div class="demo-dots-nav" id="demo-dots">
+        <span class="active" data-step="0"></span>
+        <span data-step="1"></span>
+        <span data-step="2"></span>
+        <span data-step="3"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRUST SIGNALS ══════════════════════ -->
+<section style="background:var(--bg-light);padding:72px 48px">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:900px;margin:0 auto">
+      <div class="fade-up" style="text-align:center;padding:28px 20px">
+        <div style="font-size:2rem;margin-bottom:12px">🔒</div>
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:8px;letter-spacing:-0.02em">Données hébergées en Europe</h3>
+        <p style="font-size:14px;color:var(--text-secondary);line-height:1.6">Vos données restent sur des serveurs européens. Conformité RGPD garantie. Elles vous appartiennent et ne sont jamais partagées.</p>
+      </div>
+      <div class="fade-up" style="text-align:center;padding:28px 20px">
+        <div style="font-size:2rem;margin-bottom:12px">⚡</div>
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:8px;letter-spacing:-0.02em">Opérationnel en 5 minutes</h3>
+        <p style="font-size:14px;color:var(--text-secondary);line-height:1.6">Pas de formation, pas de matériel. Votre équipe scanne avec son téléphone dès le premier jour. Aucune résistance possible.</p>
+      </div>
+      <div class="fade-up" style="text-align:center;padding:28px 20px">
+        <div style="font-size:2rem;margin-bottom:12px">🤝</div>
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:8px;letter-spacing:-0.02em">Accompagnement inclus</h3>
+        <p style="font-size:14px;color:var(--text-secondary);line-height:1.6">On fait la mise en place avec vous lors de la démo. On reste disponibles jusqu'à ce que vous soyez totalement autonomes.</p>
       </div>
     </div>
   </div>
@@ -567,35 +707,40 @@
     <div class="faq-list">
       <div class="faq-item fade-up">
         <button class="faq-q">
+          Mes équipes vont-elles vraiment utiliser ça ?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p class="faq-a-inner">FreshTrack est conçu pour prendre 2 minutes par livraison, pas plus. Ouvrir l'app, scanner les codes-barres, valider. C'est plus rapide que d'écrire sur un cahier. En pratique, les équipes adoptent l'outil immédiatement parce qu'il leur simplifie le quotidien — plus besoin de se souvenir des dates, l'alerte arrive toute seule.</p>
+        </div>
+      </div>
+      <div class="faq-item fade-up">
+        <button class="faq-q">
           Mon téléphone est-il compatible ?
           <span class="faq-icon">+</span>
         </button>
         <div class="faq-a">
-          <p class="faq-a-inner">FreshTrack fonctionne sur n'importe quel smartphone avec un navigateur récent,
-          iOS ou Android. Pas d'application à télécharger, tout se passe dans votre navigateur.
-          Si vous pouvez lire cet écran, votre téléphone est compatible.</p>
+          <p class="faq-a-inner">FreshTrack fonctionne sur n'importe quel smartphone iOS ou Android avec un navigateur récent. Pas d'application à télécharger, aucune installation. Si vous pouvez lire cet écran, votre téléphone est compatible. Idéalement, vous l'installez sur l'écran d'accueil en un geste — on vous montre comment lors de la démo.</p>
         </div>
       </div>
       <div class="faq-item fade-up">
         <button class="faq-q">
-          Combien de temps pour prendre en main l'outil ?
+          Je n'ai pas le temps d'apprendre un nouvel outil.
           <span class="faq-icon">+</span>
         </button>
         <div class="faq-a">
-          <p class="faq-a-inner">La plupart de nos restaurateurs sont opérationnels en moins de 20 minutes.
-          On fait la mise en place avec vous lors de la démo, et on reste disponible
-          tant que vous n'êtes pas complètement à l'aise.</p>
+          <p class="faq-a-inner">On comprend. C'est pour ça qu'on fait la mise en place avec vous en 30 minutes lors de la démo, et qu'on vous accompagne jusqu'à ce que vous soyez complètement à l'aise. La plupart des restaurateurs scannent leur première livraison seuls dans la journée qui suit la démo.</p>
         </div>
       </div>
       <div class="faq-item fade-up">
         <button class="faq-q">
-          Le support est-il inclus dans l'abonnement ?
+          Le support est-il disponible si j'ai besoin d'aide ?
           <span class="faq-icon">+</span>
         </button>
         <div class="faq-a">
-          <p class="faq-a-inner">Oui, pour tous les plans. Le plan Essentiel inclut un support email
-          avec réponse sous 24h. Le plan Pro bénéficie d'un support prioritaire 7j/7,
-          avec une réponse garantie sous 2h.</p>
+          <p class="faq-a-inner">Oui, et dès le premier jour. On vous accompagne lors de la démo pour que vous soyez
+          opérationnel immédiatement. Ensuite, vous pouvez nous contacter par email à tout moment.
+          On répond sous 24h, souvent bien avant.</p>
         </div>
       </div>
       <div class="faq-item fade-up">
@@ -604,9 +749,16 @@
           <span class="faq-icon">+</span>
         </button>
         <div class="faq-a">
-          <p class="faq-a-inner">Non. FreshTrack fonctionne sans engagement mensuel.
-          Vous pouvez arrêter quand vous voulez. Les seuls frais non remboursables
-          sont les frais de mise en place, qui couvrent la configuration initiale de votre compte.</p>
+          <p class="faq-a-inner">Aucun engagement. Vous commencez avec 7 jours d'essai gratuit, sans carte bancaire. Vous utilisez FreshTrack librement, et vous décidez ensuite si ça vous convient. Pas de frais cachés.</p>
+        </div>
+      </div>
+      <div class="faq-item fade-up">
+        <button class="faq-q">
+          FreshTrack me permet-il de passer les contrôles HACCP ?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p class="faq-a-inner">Oui. FreshTrack génère automatiquement une traçabilité complète : réception de chaque produit, dates de péremption, alertes déclenchées, actions effectuées. En cas de contrôle sanitaire, vous avez un historique précis accessible en quelques secondes depuis votre téléphone. Plus de fiches papier à retrouver.</p>
         </div>
       </div>
       <div class="faq-item fade-up">
@@ -660,6 +812,11 @@
 
 <!-- ══ SCRIPTS ═══════════════════════════ -->
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+
+<div class="sticky-cta-mobile">
+  <a href="#contact" class="btn btn-green" style="width:100%;text-align:center;display:block;padding:14px 20px" onclick="gtag('event','cta_click',{button_label:'sticky_demo',section:'sticky',position:'mobile_sticky'})">Demander une démo gratuite →</a>
+</div>
+
 <script>
   // Fade-up
   const io = new IntersectionObserver(entries => {
@@ -706,6 +863,95 @@
         ? 'rgba(245,245,247,0.97)'
         : 'rgba(245,245,247,0.88)';
   });
+
+  // ── Demo phone — cycle automatique ────────────────────────────────
+  (function(){
+    const screens = document.querySelectorAll('.demo-screen');
+    const dots = document.querySelectorAll('#demo-dots span');
+    const captions = [
+      'Scanner un code-barres à la livraison',
+      'Produit ajouté avec sa date de péremption',
+      'Tableau de bord trié par urgence',
+      'Alerte reçue avant péremption'
+    ];
+    const captionEl = document.getElementById('demo-caption');
+    let cur = 0, timer;
+    function goTo(n) {
+      screens[cur].classList.remove('active');
+      dots[cur].classList.remove('active');
+      cur = n % screens.length;
+      screens[cur].classList.add('active');
+      dots[cur].classList.add('active');
+      if (captionEl) captionEl.textContent = captions[cur];
+    }
+    function next() { goTo(cur + 1); }
+    function startLoop() { timer = setInterval(next, 2800); }
+    function stopLoop() { clearInterval(timer); }
+    dots.forEach(d => d.addEventListener('click', function(){
+      stopLoop(); goTo(+this.dataset.step); startLoop();
+    }));
+    new IntersectionObserver(es => {
+      if (es[0].isIntersecting) startLoop(); else stopLoop();
+    }, { threshold: 0.3 }).observe(document.querySelector('.demo-phone-wrap'));
+    if (typeof gtag === 'function') {
+      new IntersectionObserver(es => {
+        if (es[0].isIntersecting) {
+          gtag('event', 'section_viewed', { section_id: 'demo' });
+        }
+      }, { threshold: 0.4 }).observe(document.querySelector('#demo'));
+    }
+  })();
+
+  // ── Tracking complet ──────────────────────────────────────────────
+  (function(){
+    if(typeof gtag!=='function')return;
+
+    // Scroll depth
+    const depths=[25,50,75,90,100],fired=new Set();
+    window.addEventListener('scroll',function(){
+      const pct=Math.round(window.scrollY/(document.documentElement.scrollHeight-window.innerHeight)*100);
+      depths.forEach(d=>{if(pct>=d&&!fired.has(d)){fired.add(d);gtag('event','scroll_depth',{depth_percent:d});}});
+    },{passive:true});
+
+    // Temps sur la page
+    [30,60,120,180].forEach(s=>setTimeout(()=>gtag('event','time_on_page',{seconds:s}),s*1000));
+
+    // Visibilité des sections
+    const secIO=new IntersectionObserver(es=>{
+      es.forEach(e=>{
+        if(e.isIntersecting){
+          const id=e.target.id;
+          if(id)gtag('event','section_viewed',{section_id:id});
+          secIO.unobserve(e.target);
+        }
+      });
+    },{threshold:.3});
+    document.querySelectorAll('section[id]').forEach(s=>secIO.observe(s));
+
+    // CTAs avec href #contact
+    document.querySelectorAll('a[href="#contact"]').forEach(a=>{
+      if(!a.getAttribute('onclick')){
+        a.addEventListener('click',function(){
+          gtag('event','cta_click',{button_label:this.textContent.trim().substring(0,40),section:'body',position:'body'});
+        });
+      }
+    });
+
+    // FAQ
+    document.querySelectorAll('.faq-q').forEach(btn=>{
+      btn.addEventListener('click',function(){
+        gtag('event','faq_click',{question:this.textContent.trim().substring(0,60)});
+      });
+    });
+
+    // Calendly booking confirmation
+    window.addEventListener('message',function(e){
+      if(e.data&&e.data.event==='calendly.event_scheduled'){
+        gtag('event','conversion',{event_category:'calendly',event_label:'booking_confirmed',value:1});
+        gtag('event','purchase',{transaction_id:Date.now(),value:1,currency:'EUR',items:[{item_name:'demo_booking'}]});
+      }
+    });
+  })();
 </script>
 </body>
 </html>
